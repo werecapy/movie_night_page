@@ -1,0 +1,5 @@
+Prompt: create a jsscript that pulls the a random movie title, blurb, year the  movie was made, the star rating, and the movie poster from the movie database with a place holder for the api key. it should use fetch. It should also be able to pull based on whether the user wants a good movie, bad, movie, or an ok movie based on the number of stars it has
+
+Prompt: add script that will get a fortune from the magic 8 ball api with fetch   that will give the user a fortune and based off of the fortune connotation (good, bad, or neutral), they will get a movie that is good, bad, or ok. the user should be able to click a button to get a fortune, and if they don't like it, they can reroll. The options should be lockable if they decide they want to keep a connotation or movie.
+
+prompt: what is a free way to do a recipe generator the same way and added to the site?
