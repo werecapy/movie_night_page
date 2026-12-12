@@ -11,7 +11,7 @@ export default async (req) => {
   const response = await fetch(tmdbUrl, {
     headers: {
       accept: "application/json",
-      Authorization: `Bearer ${Netlify.env.get("TMDB_TOKEN")}`,
+      Authorization: `Bearer ${Netlify.env.get("TMDB_API_READ_KEY")}`,
     },
   });
 
