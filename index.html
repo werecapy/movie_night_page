@@ -8,7 +8,7 @@
 </head>
 <body>
   <main>
-    <h1>🎱 Magic 8 Ball Movie Night</h1>
+    <h1>Magic 8 Ball Movie Night</h1>
     <p class="sub">How will your movie night turn out? Shake the Magic 8 Ball to find out!</p>
 
     <button id="shake-btn">Shake the Magic 8 Ball</button>
@@ -37,7 +37,7 @@
     </section>
 
     <section class="recipe-section">
-      <h1>🍳 Recipe Generator</h1>
+      <h1>Recipe Generator</h1>
       <p class="sub">Choose a category, then shake the 8 ball to get a movie and recipe together.</p>
 
       <div class="recipe-controls">
@@ -63,8 +63,12 @@
       <h2>Enjoy your movie night!</h2>
     </section>
   </main>
+  <aside>
+    <button id="theme-toggle" aria-label="Toggle theme mode">🌝</button>
+  </aside>
 
   <!-- Order matters: randomMovie.js defines getRandomMovie -->
+   <script src="theme_toggle.js"></script>
   <script src="randomMovie.js"></script>
   <script src="magic8Movie.js"></script>
   <script src="recipeGenerator.js"></script>

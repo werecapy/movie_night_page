@@ -11,21 +11,6 @@
      --bad: #b3261e;
  }
 
- @media (prefers-color-scheme: dark) {
-     :root {
-         --bg: #131316;
-         --card: #1d1d22;
-         --text: #f0f0f2;
-         --muted: #a0a0a8;
-         --border: #34343c;
-         --accent: #8b7cff;
-         --accent-text: #131316;
-         --good: #5fd486;
-         --ok: #e8b84a;
-         --bad: #ff8a80;
-     }
- }
-
  * {
      box-sizing: border-box;
  }
@@ -37,6 +22,21 @@
      color: var(--text);
      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
      line-height: 1.5;
+     color-scheme: light;
+ }
+
+ body.dark {
+     --bg: #131316;
+     --card: #1d1d22;
+     --text: #f0f0f2;
+     --muted: #a0a0a8;
+     --border: #34343c;
+     --accent: #8b7cff;
+     --accent-text: #131316;
+     --good: #5fd486;
+     --ok: #e8b84a;
+     --bad: #ff8a80;
+     color-scheme: dark;
  }
 
  main {
@@ -235,4 +235,17 @@
      #recipe-ingredients {
          columns: 1;
      }
+ }
+
+ #theme-toggle {
+        position: fixed;
+        bottom: 16px;
+        right: 16px;
+        font-size: 1rem;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+     
  }
