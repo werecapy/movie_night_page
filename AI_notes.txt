@@ -3,3 +3,5 @@ Prompt: create a jsscript that pulls the a random movie title, blurb, year the  
 Prompt: add script that will get a fortune from the magic 8 ball api with fetch   that will give the user a fortune and based off of the fortune connotation (good, bad, or neutral), they will get a movie that is good, bad, or ok. the user should be able to click a button to get a fortune, and if they don't like it, they can reroll. The options should be lockable if they decide they want to keep a connotation or movie.
 
 prompt: what is a free way to do a recipe generator the same way and added to the site?
+
+prompt: create a beginner friendly way to hide a the movie database api key on a netlify page.
