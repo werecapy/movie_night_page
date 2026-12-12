@@ -1,11 +1,8 @@
 // randomMovie.js
 // Pulls a random movie (title, blurb, year, star rating, poster) from The Movie Database (TMDB).
-// Works in the browser and in Node 18+ (both have a built-in fetch).
-//
-// Get a free API key at https://www.themoviedb.org/settings/api
+// Movie data is requested through a Netlify function, keeping the TMDB token server-side.
 
-const API_KEY = "YOUR_API_KEY_HERE"; // <-- put your TMDB API key (v3 auth) here
-const BASE_URL = "https://api.themoviedb.org/3";
+const MOVIE_FUNCTION_URL = "/.netlify/functions/get_data";
 const POSTER_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
 // TMDB rates movies 0-10. We convert to a 5-star scale (rating / 2).
@@ -28,14 +25,13 @@ function randomInt(min, max) {
 
 async function discover(params) {
   const query = new URLSearchParams({
-    api_key: API_KEY,
     language: "en-US",
     include_adult: "false",
     sort_by: "popularity.desc",
     ...params,
   });
 
-  const response = await fetch(`${BASE_URL}/discover/movie?${query}`);
+  const response = await fetch(`${MOVIE_FUNCTION_URL}?${query}`);
   if (!response.ok) {
     throw new Error(`TMDB request failed: ${response.status} ${response.statusText}`);
   }
@@ -109,15 +105,3 @@ async function showMovieInPage(quality) {
   }
 }
 
-// Node example: run `node randomMovie.js good` (or ok / bad)
-if (typeof process !== "undefined" && process.argv && process.argv[1]?.endsWith("randomMovie.js")) {
-  const quality = process.argv[2] || "good";
-  getRandomMovie(quality)
-    .then((movie) => {
-      console.log(`\n${movie.title} (${movie.year})`);
-      console.log(`Stars: ${movie.stars} / 5`);
-      console.log(`\n${movie.blurb}`);
-      console.log(`\nPoster: ${movie.poster}\n`);
-    })
-    .catch((err) => console.error("Error:", err.message));
-}

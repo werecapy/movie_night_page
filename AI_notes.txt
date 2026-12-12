@@ -5,3 +5,9 @@ Prompt: add script that will get a fortune from the magic 8 ball api with fetch 
 prompt: what is a free way to do a recipe generator the same way and added to the site?
 
 prompt: create a beginner friendly way to hide a the movie database api key on a netlify page.
+
+prompt: it is on netlify
+
+prompt:why is the api key not being accessed? the api key is "TMDB_API_KEY" env variable and the read access key is "TMDB_API_READ_KEY" in netifly servers
+
+Prompt: how do i get server side key access?
