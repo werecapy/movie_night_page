@@ -5,3 +5,5 @@ Prompt: add script that will get a fortune from the magic 8 ball api with fetch 
 prompt: what is a free way to do a recipe generator the same way and added to the site?
 
 prompt: create a beginner friendly way to hide a the movie database api key on a netlify page.
+
+prompt: it is on netlify
