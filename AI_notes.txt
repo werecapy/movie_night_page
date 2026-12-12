@@ -13,3 +13,5 @@ prompt:why is the api key not being accessed? the api key is "TMDB_API_KEY" env 
 Prompt: how do i get server side key access?
 
 attach the recipe generator to the movie generator button so that there's still a drop down, but whenever someone generates a movie, it also gives a recipe. The recipe option shouls be lockable.
+
+Prompt: the theme toggle needs to be attached to the light theme too to actually work with the logic it has
