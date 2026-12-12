@@ -5,8 +5,6 @@
 // Requires randomMovie.js and recipeGenerator.js to be loaded first.
 // The UI lives in index.html; this file holds the logic and wires up the buttons.
 
-const EIGHT_BALL_URL = "https://eightballapi.com/api"; // free, no key needed
-
 // The 20 classic answers, sorted by connotation.
 // Connotation -> movie quality: positive = good movie, neutral = ok movie, negative = bad movie.
 const FORTUNES = {
@@ -26,7 +24,6 @@ const FORTUNES = {
 };
 
 const CONNOTATION_TO_QUALITY = { positive: "good", neutral: "ok", negative: "bad" };
-const MAX_REROLL_ATTEMPTS = 15; // how many times we re-shake to match a locked connotation
 
 // ---------------------------------------------------------------------------
 // Fortune helpers
@@ -48,43 +45,6 @@ function getConnotation(fortune) {
   return CONNOTATION_LOOKUP[normalize(fortune)] || "neutral"; // unknown answers count as neutral
 }
 
-function randomLocalFortune(connotation) {
-  const pool = connotation ? FORTUNES[connotation] : Object.values(FORTUNES).flat();
-  return pool[Math.floor(Math.random() * pool.length)];
-}
-
-// Fetch one fortune from the 8 ball API. Falls back to a local answer if the API is down.
-async function fetchFortune() {
-  try {
-    const response = await fetch(EIGHT_BALL_URL);
-    if (!response.ok) throw new Error(`8 ball request failed: ${response.status}`);
-    const data = await response.json();
-    const text = data.reading || data.answer;
-    if (!text) throw new Error("Unexpected 8 ball response");
-    return text;
-  } catch (err) {
-    console.warn("8 ball API unavailable, using a local fortune instead.", err);
-    return randomLocalFortune();
-  }
-}
-
-// Get a fortune, optionally forcing a specific connotation (used when the connotation is locked).
-async function getFortune(lockedConnotation = null) {
-  if (!lockedConnotation) {
-    const fortune = await fetchFortune();
-    return { fortune, connotation: getConnotation(fortune) };
-  }
-
-  for (let i = 0; i < MAX_REROLL_ATTEMPTS; i++) {
-    const fortune = await fetchFortune();
-    if (getConnotation(fortune) === lockedConnotation) {
-      return { fortune, connotation: lockedConnotation };
-    }
-  }
-  // Couldn't hit the locked connotation in time, so use a matching local fortune.
-  return { fortune: randomLocalFortune(lockedConnotation), connotation: lockedConnotation };
-}
-
 // ---------------------------------------------------------------------------
 // App state
 // ---------------------------------------------------------------------------
@@ -99,26 +59,19 @@ const state = {
 };
 
 // ---------------------------------------------------------------------------
-// Main action: shake the ball (respects locks)
+// Main action: select a ball answer (respects locks)
 // ---------------------------------------------------------------------------
 
-async function shake() {
-  if (state.loading) return;
+async function shake(fortune) {
+  if (state.loading || !fortune) return;
   setLoading(true);
   setError("");
 
   try {
-    // 1. Fortune + connotation (a locked connotation only allows fortunes that match it)
-    if (!state.connotationLocked || !state.connotation) {
-      const result = await getFortune();
-      state.fortune = result.fortune;
-      state.connotation = result.connotation;
-    } else {
-      const result = await getFortune(state.connotation);
-      state.fortune = result.fortune;
-    }
+    state.fortune = fortune;
+    state.connotation = getConnotation(fortune);
 
-    // 2. Movie (a locked movie is kept, otherwise pull one that matches the connotation)
+    // Keep a locked movie; otherwise pick one matching the selected fortune.
     if (!state.movieLocked || !state.movie) {
       const quality = CONNOTATION_TO_QUALITY[state.connotation];
       state.movie = await getRandomMovie(quality);
@@ -141,10 +94,9 @@ const $ = (id) => document.getElementById(id);
 
 function setLoading(isLoading) {
   state.loading = isLoading;
-  $("shake-btn").disabled = isLoading;
-  $("shake-btn").textContent = isLoading
-    ? "Shaking..."
-    : state.fortune ? "Reroll" : "Shake the 8 ball";
+  document.querySelectorAll('.magic8 input[name="answer"]').forEach((input) => {
+    input.disabled = isLoading;
+  });
 }
 
 function setError(message) {
@@ -154,14 +106,10 @@ function setError(message) {
 function render() {
   const hasResult = Boolean(state.fortune);
   $("result").hidden = !hasResult;
-  $("shake-btn").textContent = hasResult ? "Reroll" : "Shake the 8 ball";
   if (!hasResult) return;
 
   // Fortune + connotation
   $("fortune").textContent = state.fortune;
-  const quality = CONNOTATION_TO_QUALITY[state.connotation];
-  $("connotation").textContent =
-    `${state.connotation} fortune, so you get a ${quality} movie`;
   $("connotation").dataset.connotation = state.connotation;
 
   // Movie
@@ -174,7 +122,7 @@ function render() {
   }
 
   // Lock buttons
-  updateLockButton("lock-connotation", state.connotationLocked, "connotation");
+  updateLockButton("lock-connotation", state.connotationLocked, "fortune");
   updateLockButton("lock-movie", state.movieLocked, "movie");
 }
 
@@ -184,12 +132,39 @@ function updateLockButton(id, locked, label) {
   btn.textContent = locked ? `🔒 ${label} locked` : `🔓 Lock ${label}`;
 }
 
+function getAnswerText(input) {
+  return input.nextElementSibling.innerText.replace(/\s+/g, " ").trim();
+}
+
+function restoreSelectedAnswer() {
+  const inputs = document.querySelectorAll('.magic8 input[name="answer"]');
+  for (const input of inputs) {
+    if (normalize(getAnswerText(input)) === normalize(state.fortune)) {
+      input.checked = true;
+      return;
+    }
+  }
+}
+
+function selectAnswer(input) {
+  const fortune = getAnswerText(input);
+  const connotation = getConnotation(fortune);
+  if (state.connotationLocked && connotation !== state.connotation) {
+    setError("Unlock the fortune to choose a different kind of answer.");
+    restoreSelectedAnswer();
+    return;
+  }
+  shake(fortune);
+}
+
 // ---------------------------------------------------------------------------
-// Wire up the buttons
+// Wire up the ball answers and lock buttons
 // ---------------------------------------------------------------------------
 
 document.addEventListener("DOMContentLoaded", () => {
-  $("shake-btn").addEventListener("click", shake);
+  document.querySelectorAll('.magic8 input[name="answer"]').forEach((input) => {
+    input.addEventListener("change", () => selectAnswer(input));
+  });
 
   $("lock-connotation").addEventListener("click", () => {
     state.connotationLocked = !state.connotationLocked;

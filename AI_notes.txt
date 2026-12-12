@@ -15,3 +15,9 @@ Prompt: how do i get server side key access?
 attach the recipe generator to the movie generator button so that there's still a drop down, but whenever someone generates a movie, it also gives a recipe. The recipe option shouls be lockable.
 
 Prompt: the theme toggle needs to be attached to the light theme too to actually work with the logic it has
+
+prompt: change connotation to fortune in the places that the website visitor sees.
+
+Prompt: how do i incorportate the magic8 class into my already existing code?
+
+I found a really cool magic 8 ball code from someone and wanted to apply it to my code
