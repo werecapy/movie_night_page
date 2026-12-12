@@ -60,10 +60,6 @@
     return parseMeal(full.meals[0]);
   }
 
-  // Make the functions available to other scripts if you want them.
-  window.getRandomRecipe = getRandomRecipe;
-  window.getRecipeCategories = getCategories;
-
   // -------------------------------------------------------------------------
   // UI wiring
   // -------------------------------------------------------------------------
@@ -74,10 +70,6 @@
   function render() {
     const hasRecipe = Boolean(state.recipe);
     el("recipe-result").hidden = !hasRecipe;
-    el("recipe-btn").textContent = state.loading
-      ? "Cooking something up..."
-      : hasRecipe ? "Reroll recipe" : "Get a recipe";
-    el("recipe-btn").disabled = state.loading || (state.locked && hasRecipe);
     el("recipe-category").disabled = state.locked && hasRecipe;
     if (!hasRecipe) return;
 
@@ -135,6 +127,8 @@
     }
   }
 
+  window.generateRecipeForMovie = generate;
+
   async function loadCategories() {
     const select = el("recipe-category");
     try {
@@ -151,7 +145,6 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    el("recipe-btn").addEventListener("click", generate);
     el("lock-recipe").addEventListener("click", () => {
       state.locked = !state.locked;
       render();

@@ -2,7 +2,7 @@
 // Shakes a Magic 8 Ball, works out whether the fortune is good, bad or neutral,
 // then picks a good, bad or ok movie to match.
 //
-// Requires randomMovie.js to be loaded first (it provides getRandomMovie and the TMDB API key).
+// Requires randomMovie.js and recipeGenerator.js to be loaded first.
 // The UI lives in index.html; this file holds the logic and wires up the buttons.
 
 const EIGHT_BALL_URL = "https://eightballapi.com/api"; // free, no key needed
@@ -123,6 +123,8 @@ async function shake() {
       const quality = CONNOTATION_TO_QUALITY[state.connotation];
       state.movie = await getRandomMovie(quality);
     }
+
+    await window.generateRecipeForMovie();
   } catch (err) {
     setError(`Something went wrong: ${err.message}`);
   } finally {

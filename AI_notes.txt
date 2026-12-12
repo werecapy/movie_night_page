@@ -11,3 +11,5 @@ prompt: it is on netlify
 prompt:why is the api key not being accessed? the api key is "TMDB_API_KEY" env variable and the read access key is "TMDB_API_READ_KEY" in netifly servers
 
 Prompt: how do i get server side key access?
+
+attach the recipe generator to the movie generator button so that there's still a drop down, but whenever someone generates a movie, it also gives a recipe. The recipe option shouls be lockable.
