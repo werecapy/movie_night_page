@@ -21,3 +21,5 @@ prompt: change connotation to fortune in the places that the website visitor see
 Prompt: how do i incorportate the magic8 class into my already existing code?
 
 I found a really cool magic 8 ball code from someone and wanted to apply it to my code
+
+Prompt: center the 8 ball
