@@ -12,101 +12,98 @@
   <main>
     <h1>Magic 8 Ball Movie Night</h1>
     <p class="sub">Magic 8 Ball, how will my movie night turn out?</p>
-    #
-    <section class="magic8">
-      <h2>Ask the Magic 8 Ball</h2>
-      <p class="sub">Click on the ball to predict your movie night.</p>
-    <div class="toy">
-      <form class="ball">
-        <div class="window"></div>
-        <div class="eight">
-          <span>8</span>
-        </div>
-    
-        <div class="answers">
-          <!-- Affirmatives -->
-          <input id="affirmative1" type="radio" name="answer" required>
-          <div class="answer up">It is<br>certain</div>
-          <input id="affirmative2" type="radio" name="answer" required>
-          <div class="answer up">It is<br>decidedly<br>so</div>
-          <input id="affirmative3" type="radio" name="answer" required>
-          <div class="answer down">Without<br>a<br>doubt</div>
-          <input id="affirmative4" type="radio" name="answer" required>
-          <div class="answer up">Yes<br>definitely</div>
-          <input id="affirmative5" type="radio" name="answer" required>
-          <div class="answer down">You may<br>rely<br>on it</div>
-          <input id="affirmative6" type="radio" name="answer" required>
-          <div class="answer down">As I<br>see it,<br>yes</div>
-          <input id="affirmative7" type="radio" name="answer" required>
-          <div class="answer up">Most<br>likely</div>
-          <input id="affirmative8" type="radio" name="answer" required>
-          <div class="answer down">Outlook<br>good</div>
-          <input id="affirmative9" type="radio" name="answer" required>
-          <div class="answer down">Yes</div>
-          <input id="affirmative10" type="radio" name="answer" required>
-          <div class="answer down">Signs<br>point to<br>yes</div>
-    
-          <!-- Non-comittals -->
-          <input id="non-committal1" type="radio" name="answer" required>
-          <div class="answer down">Reply hazy<br>try<br>again</div>
-          <input id="non-committal2" type="radio" name="answer" required>
-          <div class="answer up">Ask<br>again<br>later</div>
-          <input id="non-committal3" type="radio" name="answer" required>
-          <div class="answer down">Better not<br>tell you<br>now</div>
-          <input id="non-committal4" type="radio" name="answer" required>
-          <div class="answer down">Cannot<br>predict<br>now</div>
-          <input id="non-committal5" type="radio" name="answer" required>
-          <div class="answer down">Concentrate<br>and ask<br>again</div>
-    
-          <!-- Negatives -->
-          <input id="negative1" type="radio" name="answer" required>
-          <div class="answer up">Don't<br>count<br>on it</div>
-          <input id="negative2" type="radio" name="answer" required>
-          <div class="answer down">My reply<br>is<br>no</div>
-          <input id="negative3" type="radio" name="answer" required>
-          <div class="answer down">My<br>sources<br>say<br>no</div>
-          <input id="negative4" type="radio" name="answer" required>
-          <div class="answer down">Outlook<br>not so<br>good</div>
-          <input id="negative5" type="radio" name="answer" required>
-          <div class="answer up">Very<br>doubtful</div>
-        </div>
-    
-        <div class="labels">
-          <label for="affirmative1"></label>
-          <label for="non-committal1"></label>
-          <label for="affirmative2"></label>
-          <label for="negative1"></label>
-          <label for="affirmative3"></label>
-          <label for="non-committal2"></label>
-          <label for="affirmative4"></label>
-          <label for="negative2"></label>
-          <label for="affirmative5"></label>
-          <label for="non-committal3"></label>
-          <label for="affirmative6"></label>
-          <label for="negative3"></label>
-          <label for="affirmative7"></label>
-          <label for="non-committal4"></label>
-          <label for="affirmative8"></label>
-          <label for="negative4"></label>
-          <label for="affirmative9"></label>
-          <label for="non-committal5"></label>
-          <label for="affirmative10"></label>
-          <label for="negative5"></label>
-        </div>
-      </form>
-      <div class="instruction">1. Press and<br>hold the ball</div>
-      <div class="instruction">2. Ask the<br>ball a question</div>
-      <div class="instruction">3. Release the<br>ball</div>
-      <div class="instruction">4. Read answer,<br> repeat</div>
-    </div>
-    </section>
+
+<section class="magic8">
+  <h2>Ask the Magic 8 Ball</h2>
+  <p class="sub">Click on the ball to predict your movie night.</p>
+  <div class="toy">
+    <form class="ball" onsubmit="return false;">
+      <div class="window"></div>
+      <div class="eight">
+        <span>8</span>
+      </div>
+
+      <!-- magic8Movie.js reads each answer's text (via the <div> right after each radio)
+               and matches it against its FORTUNES list, so keep the wording below as is.
+               The space after each <br> keeps the text readable to the script. -->
+      <div class="answers">
+        <!-- Affirmatives -->
+        <input id="affirmative1" type="radio" name="answer" required>
+        <div class="answer up">It is<br> certain</div>
+        <input id="affirmative2" type="radio" name="answer" required>
+        <div class="answer up">It is<br> decidedly<br> so</div>
+        <input id="affirmative3" type="radio" name="answer" required>
+        <div class="answer down">Without<br> a<br> doubt</div>
+        <input id="affirmative4" type="radio" name="answer" required>
+        <div class="answer up">Yes<br> definitely</div>
+        <input id="affirmative5" type="radio" name="answer" required>
+        <div class="answer down">You may<br> rely<br> on it</div>
+        <input id="affirmative6" type="radio" name="answer" required>
+        <div class="answer down">As I<br> see it,<br> yes</div>
+        <input id="affirmative7" type="radio" name="answer" required>
+        <div class="answer up">Most<br> likely</div>
+        <input id="affirmative8" type="radio" name="answer" required>
+        <div class="answer down">Outlook<br> good</div>
+        <input id="affirmative9" type="radio" name="answer" required>
+        <div class="answer down">Yes</div>
+        <input id="affirmative10" type="radio" name="answer" required>
+        <div class="answer down">Signs<br> point to<br> yes</div>
+
+        <!-- Non-committals -->
+        <input id="non-committal1" type="radio" name="answer" required>
+        <div class="answer down">Reply hazy,<br> try<br> again</div>
+        <input id="non-committal2" type="radio" name="answer" required>
+        <div class="answer up">Ask<br> again<br> later</div>
+        <input id="non-committal3" type="radio" name="answer" required>
+        <div class="answer down">Better not<br> tell you<br> now</div>
+        <input id="non-committal4" type="radio" name="answer" required>
+        <div class="answer down">Cannot<br> predict<br> now</div>
+        <input id="non-committal5" type="radio" name="answer" required>
+        <div class="answer down">Concentrate<br> and ask<br> again</div>
+
+        <!-- Negatives -->
+        <input id="negative1" type="radio" name="answer" required>
+        <div class="answer up">Don't<br> count<br> on it</div>
+        <input id="negative2" type="radio" name="answer" required>
+        <div class="answer down">My reply<br> is<br> no</div>
+        <input id="negative3" type="radio" name="answer" required>
+        <div class="answer down">My<br> sources<br> say<br> no</div>
+        <input id="negative4" type="radio" name="answer" required>
+        <div class="answer down">Outlook<br> not so<br> good</div>
+        <input id="negative5" type="radio" name="answer" required>
+        <div class="answer up">Very<br> doubtful</div>
+      </div>
+
+      <div class="labels">
+        <label for="affirmative1"></label>
+        <label for="non-committal1"></label>
+        <label for="affirmative2"></label>
+        <label for="negative1"></label>
+        <label for="affirmative3"></label>
+        <label for="non-committal2"></label>
+        <label for="affirmative4"></label>
+        <label for="negative2"></label>
+        <label for="affirmative5"></label>
+        <label for="non-committal3"></label>
+        <label for="affirmative6"></label>
+        <label for="negative3"></label>
+        <label for="affirmative7"></label>
+        <label for="non-committal4"></label>
+        <label for="affirmative8"></label>
+        <label for="negative4"></label>
+        <label for="affirmative9"></label>
+        <label for="non-committal5"></label>
+        <label for="affirmative10"></label>
+        <label for="negative5"></label>
+      </div>
+    </form>
+  </div>
+</section>
 
     <div id="error" role="alert"></div>
 
-    <section id="result" hidden>
+    <section class="result" hidden>
       <div class="card">
-        <p id="fortune"></p>
-        <p id="connotation"></p>
         <div class="lock-row">
           <button id="lock-connotation" aria-pressed="false">🔓 Lock fortune</button>
         </div>
@@ -125,11 +122,11 @@
       </div>
     </section>
 
-    <section class="recipe-section">
+    <section class="recipe-section" hidden>
       <h1>Recipe Generator</h1>
       <p class="sub">Movie nights are always more fun with food! Pick a category (or don't to stay advernturous) and get a recipe to make for your movie night. </p>
 
-      <div class="recipe-controls">
+      <div class="recipe-controls" >
         <select id="recipe-category" aria-label="Recipe category">
           <option value="">Any category</option>
         </select>

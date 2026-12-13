@@ -281,11 +281,11 @@
      margin: 0;
  }
 
- .toy {
-     position: relative;
-     margin: 5vmin auto;
-     width: 90vmin;
- }
+.toy {
+    position: relative;
+    margin: 5vmin 0 5vmin calc(50% - 45vmin);
+    width: 90vmin;
+}
 
  .ball {
      position: relative;
