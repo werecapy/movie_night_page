@@ -1,25 +1,50 @@
 Prompt: create a jsscript that pulls the a random movie title, blurb, year the  movie was made, the star rating, and the movie poster from the movie database with a place holder for the api key. it should use fetch. It should also be able to pull based on whether the user wants a good movie, bad, movie, or an ok movie based on the number of stars it has
 
+It created the code to my specifications and added a modifier that the movie should have more than a certain number of votes.
+
 Prompt: add script that will get a fortune from the magic 8 ball api with fetch   that will give the user a fortune and based off of the fortune connotation (good, bad, or neutral), they will get a movie that is good, bad, or ok. the user should be able to click a button to get a fortune, and if they don't like it, they can reroll. The options should be lockable if they decide they want to keep a connotation or movie.
+
+It ended up not doing this because the Magic 8 Ball api that I found did not send the connotation with the fortune, so it made it's own 8 ball script. Originally did this with the API because I wanted to get more credit for the assignment. 
 
 prompt: what is a free way to do a recipe generator the same way and added to the site?
 
+A lot of the recipe apis that I found were paid, so I was hoping claude would find one that I didn't. It did not, but this is not a large scale project that needs to have a ton of api requests, so I used the developer key.
+
 prompt: create a beginner friendly way to hide a the movie database api key on a netlify page.
+
+
+TMDB needed an API key to access the API, so I needed an easy way to do that with netlify becuase storing the key in github is not a great idea. 
 
 prompt: it is on netlify
 
+Had to remind the AI that the keys were in the netilfy servers.
+
 prompt:why is the api key not being accessed? the api key is "TMDB_API_KEY" env variable and the read access key is "TMDB_API_READ_KEY" in netifly servers
+
+This was a trouble shooting process. It told me I needed to get server side key access.
 
 Prompt: how do i get server side key access?
 
-attach the recipe generator to the movie generator button so that there's still a drop down, but whenever someone generates a movie, it also gives a recipe. The recipe option shouls be lockable.
+This boiled down to my problem not using the ```netifly dev``` command. Had I used that, I would have had a live view of the site to see it was working.
+
+
+Prompt: attach the recipe generator to the movie generator button so that there's still a drop down, but whenever someone generates a movie, it also gives a recipe. The recipe option shouls be lockable.
+
+Wanted to add a recipe finder at the same time because I like to eat food with my movies and I like to cook.
 
 Prompt: the theme toggle needs to be attached to the light theme too to actually work with the logic it has
 
+Could not get the theme toggle to go back and forth between themes. Only went to dark and not back.
+
 prompt: change connotation to fortune in the places that the website visitor sees.
+
+Made more sense to the front end user just to refer to the connotation as a fortune because then they would be locking in good or bad movies.
 
 Prompt: how do i incorportate the magic8 class into my already existing code?
 
-I found a really cool magic 8 ball code from someone and wanted to apply it to my code
+Found some cool CSS from a programmer that I cited. Needed it to be applicable to my code, and I did not want to slog through that . 
+
 
 Prompt: center the 8 ball
+
+The provided code did not already center the ball.
