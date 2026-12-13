@@ -211,6 +211,7 @@
      gap: 8px;
      justify-content: center;
      flex-wrap: wrap;
+     margin-top: 12px;
  }
 
  select {
@@ -536,7 +537,8 @@
 
 
 
-header {
+section.header {
+    margin-top: 24px;
     background-color: var(--card);
     padding: 16px;
     border-radius: 8px;

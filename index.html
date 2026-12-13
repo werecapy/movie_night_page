@@ -16,11 +16,11 @@
 </head>
 <body>
   <main>
-    <header>
+    <section class="card header">
       <h1>Magic 8 Ball Movie Night</h1>
 
     <p class="sub">Magic 8 Ball, how will my movie night turn out?</p>
-  </header>
+  </section>
 
 <section class="magic8">
   <section class="card"><h2>Ask the Magic 8 Ball</h2>
@@ -111,8 +111,10 @@
 
     <div id="error" role="alert"></div>
 
-    <section class="result" hidden>
+    <section id="result" class="result" hidden>
       <div class="card">
+        <h2 id="fortune"></h2>
+        <p id="connotation"></p>
         <div class="lock-row">
           <button id="lock-connotation" aria-pressed="false">🔓 Lock fortune</button>
         </div>
@@ -143,7 +145,7 @@
       </div>
       <div id="recipe-error" role="alert"></div>
 
-      <div id="recipe-result" class="card">
+      <div id="recipe-result" class="card" hidden>
         <img id="recipe-image" alt="">
         <h2 id="recipe-title"></h2>
         <p id="recipe-meta"></p>
