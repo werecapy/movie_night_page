@@ -7,15 +7,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Magic 8 Ball Movie Night</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gudea:ital,wght@0,400;0,700;1,400&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Mogra&display=swap"
+    rel="stylesheet">
+
 </head>
 <body>
   <main>
-    <h1>Magic 8 Ball Movie Night</h1>
+    <header>
+      <h1>Magic 8 Ball Movie Night</h1>
+
     <p class="sub">Magic 8 Ball, how will my movie night turn out?</p>
+  </header>
 
 <section class="magic8">
-  <h2>Ask the Magic 8 Ball</h2>
-  <p class="sub">Click on the ball to predict your movie night.</p>
+  <section class="card"><h2>Ask the Magic 8 Ball</h2>
+  <p class="sub">Click on the ball to predict your movie night.</p></section>
   <div class="toy">
     <form class="ball" onsubmit="return false;">
       <div class="window"></div>
@@ -123,8 +132,9 @@
     </section>
 
     <section class="recipe-section">
-      <h1>Recipe Generator</h1>
+      <section class="card"><h2>Recipe Generator</h2>
       <p class="sub">Movie nights are always more fun with food! Pick a category (or don't to stay advernturous) and get a recipe to make for your movie night. </p>
+      </section>
 
       <div class="recipe-controls" >
         <select id="recipe-category" aria-label="Recipe category">
@@ -146,7 +156,7 @@
       </div>
     </section>
     <section>
-      <h2>Enjoy your movie night!</h2>
+      <h2 class="card">Enjoy your movie night!</h2>
     </section>
   </main>
   <aside>
