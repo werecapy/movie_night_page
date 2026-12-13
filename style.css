@@ -1,32 +1,55 @@
  :root {
-     --bg: #f6f5f1;
+    --c1: #ff006e;
+    --c2: #f8b0bb;
      --card: #ffffff;
      --text: #1d1d1f;
      --muted: #6b6b70;
      --border: #dcdad3;
      --accent: #3b2f8f;
      --accent-text: #ffffff;
-     --good: #1f7a3d;
-     --ok: #9a6a00;
-     --bad: #b3261e;
+     --font: "Gudea", sans-serif;
+
  }
 
  * {
      box-sizing: border-box;
  }
 
+.gudea-regular {
+    font-family: "Gudea", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.gudea-bold {
+    font-family: "Gudea", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.gudea-regular-italic {
+    font-family: "Gudea", sans-serif;
+    font-weight: 400;
+    font-style: italic;
+}
  body {
-     margin: 0;
-     padding: 24px 16px;
-     background: var(--bg);
-     color: var(--text);
-     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-     line-height: 1.5;
-     color-scheme: light;
+
+    
+        --s: 189px;
+            /* control the size*/
+            
+        
+            --_g: #0000 83%, var(--c1) 85% 99%, #0000 101%;
+            background:
+                radial-gradient(27% 29% at right, var(--_g)) calc(var(--s)/ 2) var(--s),
+                radial-gradient(27% 29% at left, var(--_g)) calc(var(--s)/-2) var(--s),
+                radial-gradient(29% 27% at top, var(--_g)) 0 calc(var(--s)/ 2),
+                radial-gradient(29% 27% at bottom, var(--_g)) 0 calc(var(--s)/-2) var(--c2);
+            background-size: calc(2*var(--s)) calc(2*var(--s));
  }
 
  body.dark {
-     --bg: #131316;
+    
      --card: #1d1d22;
      --text: #f0f0f2;
      --muted: #a0a0a8;
@@ -37,12 +60,28 @@
      --ok: #e8b84a;
      --bad: #ff8a80;
      color-scheme: dark;
+    
+            --s: 189px;
+            /* control the size*/
+            --c1: #671235;
+            --c2: #372729;
+    
+            --_g: #0000 83%, var(--c1) 85% 99%, #0000 101%;
+            background:
+                radial-gradient(27% 29% at right, var(--_g)) calc(var(--s)/ 2) var(--s),
+                radial-gradient(27% 29% at left, var(--_g)) calc(var(--s)/-2) var(--s),
+                radial-gradient(29% 27% at top, var(--_g)) 0 calc(var(--s)/ 2),
+                radial-gradient(29% 27% at bottom, var(--_g)) 0 calc(var(--s)/-2) var(--c2);
+            background-size: calc(2*var(--s)) calc(2*var(--s));
+        
+     color: var(--text);
  }
 
  main {
      max-width: 640px;
      margin: 0 auto;
      text-align: center;
+     font-family: var(--font);
  }
 
  h1 {
@@ -283,23 +322,24 @@
 
 .toy {
     position: relative;
-    margin: 5vmin 0 5vmin calc(50% - 45vmin);
-    width: 90vmin;
+    margin: 5vmin auto;
+    width: min(90vmin, 100%);
+    aspect-ratio: 1;
 }
 
  .ball {
      position: relative;
      border-radius: 50%;
-     width: 90vmin;
-     height: 90vmin;
+     width: 100%;
+     height: 100%;
      overflow: hidden;
      background: radial-gradient(circle at 30vmin 30vmin, #444, #000);
  }
 
  /* Answers */
  .answers {
-     width: 90vmin;
-     height: 90vmin;
+     width: 100%;
+     height: 100%;
  }
 
  .answer {
@@ -307,16 +347,16 @@
      justify-content: center;
      align-items: center;
      display: flex;
-     left: 36vmin;
-     top: 34.6vmin;
-     width: 18vmin;
-     height: 20.8vmin;
+     left: 40%;
+     top: 38.44%;
+     width: 20%;
+     height: 23.11%;
      color: white;
      text-align: center;
      font-family: sans-serif;
      font-variant: small-caps;
-     font-size: 2.1vmin;
-     line-height: 2.4vmin;
+     font-size: clamp(10px, 2.1vmin, 15px);
+     line-height: clamp(12px, 2.4vmin, 17px);
      opacity: 0;
      transition: opacity 1s;
      animation: floating 6s linear infinite;
@@ -328,21 +368,20 @@
      z-index: -1;
      position: absolute;
      left: 0;
-     border-left: 8.8vmin solid transparent;
-     border-right: 8.8vmin solid transparent;
-     border-radius: 0.4vmin;
-     width: 0.4vmin;
-     height: 0;
+     width: 100%;
+     height: 73%;
  }
 
  .answer.up::before {
-     top: 0.4vmin;
-     border-bottom: 15.2vmin solid #1c23e8;
+     top: 2%;
+     background: #1c23e8;
+     clip-path: polygon(50% 0, 100% 100%, 0 100%);
  }
 
  .answer.down::before {
-     bottom: 0.4vmin;
-     border-top: 15.2vmin solid #1c23e8;
+     bottom: 2%;
+     background: #1c23e8;
+     clip-path: polygon(0 0, 100% 0, 50% 100%);
  }
 
  /* Overlay */
@@ -350,11 +389,11 @@
      content: "";
      z-index: 1;
      position: absolute;
-     left: -7vmin;
-     top: -5vmin;
+     left: -38.89%;
+     top: -24%;
      border-radius: 50%;
-     width: 32vmin;
-     height: 32vmin;
+     width: 177.78%;
+     height: 153.85%;
      background: linear-gradient(to left, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0));
      animation: rotating 6s infinite linear;
  }
@@ -378,6 +417,8 @@
  .labels {
      position: absolute;
      top: 0;
+     width: 100%;
+     height: 2000%;
      animation: random 1s steps(20) infinite;
  }
 
@@ -387,35 +428,35 @@
 
  label {
      display: block;
-     width: 90vmin;
-     height: 90vmin;
+     width: 100%;
+     height: 5%;
      cursor: pointer;
  }
 
  /* Window to see the answer */
  .window {
      position: absolute;
-     left: 22.5vmin;
-     top: 22.5vmin;
-     width: 45vmin;
-     height: 45vmin;
+     left: 25%;
+     top: 25%;
+     width: 50%;
+     height: 50%;
      border-radius: 50%;
-     background: radial-gradient(#002, #001 18vmin, #666 18vmin, #000 18.5vmin, #000 22vmin, #666 22vmin, #000 22.5vmin);
+     background: radial-gradient(#002, #001 40%, #666 40%, #000 41.1%, #000 48.9%, #666 48.9%, #000 50%);
  }
 
  /* Number 8 */
  .eight {
      position: sticky;
-     left: 22.5vmin;
-     top: 22.5vmin;
-     width: 45vmin;
-     height: 45vmin;
+     left: 25%;
+     top: 25%;
+     width: 50%;
+     height: 50%;
      border-radius: 50%;
      background: #fff;
-     font-size: 27vmin;
+     font-size: min(27vmin, 192px);
      font-family: sans-serif;
      text-align: center;
-     line-height: 45vmin;
+     line-height: 1.67;
      transition: opacity 1s;
  }
 
@@ -426,7 +467,7 @@
  /* "Uniform distribution" of labels */
  @keyframes random {
      to {
-         transform: translateY(-1710vmin);
+         transform: translateY(-95%);
      }
  }
 
@@ -492,3 +533,11 @@
          opacity: 1;
      }
  }
+
+
+
+header {
+    background-color: var(--card);
+    padding: 16px;
+    border-radius: 8px;
+}
