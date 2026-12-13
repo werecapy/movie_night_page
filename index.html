@@ -12,15 +12,19 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Gudea:ital,wght@0,400;0,700;1,400&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Mogra&display=swap"
     rel="stylesheet">
-
+    <link rel="icon" type="image/svg+xml" href="/assets/site-icon.svg">
+    <meta property="og:description" content="Plan your movie night with the Magic 8 Ball!"/>
+    <meta property="og:title" content="Magic 8 Ball Movie Night"/>
+    <meta property="og:image" content="/assets/8-ball.png"/>
+    <meta name="author" content="Liz Koempel">
 </head>
 <body>
   <main>
-    <header>
+    <section class="card header">
       <h1>Magic 8 Ball Movie Night</h1>
 
     <p class="sub">Magic 8 Ball, how will my movie night turn out?</p>
-  </header>
+  </section>
 
 <section class="magic8">
   <section class="card"><h2>Ask the Magic 8 Ball</h2>
@@ -111,8 +115,10 @@
 
     <div id="error" role="alert"></div>
 
-    <section class="result" hidden>
+    <section id="result" class="result" hidden>
       <div class="card">
+        <h2 id="fortune"></h2>
+        <p id="connotation"></p>
         <div class="lock-row">
           <button id="lock-connotation" aria-pressed="false">🔓 Lock fortune</button>
         </div>
